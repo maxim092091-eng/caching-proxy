@@ -20,7 +20,7 @@ def test_main_parses_arguments_and_starts_proxy(monkeypatch):
             "--port",
             "8080",
             "--origin",
-            "https://localhost:3000",
+            "http://localhost:3000",
         ],
     )
 
@@ -29,7 +29,7 @@ def test_main_parses_arguments_and_starts_proxy(monkeypatch):
     check_connection_mock.assert_called_once_with()
     start_proxy_mock.assert_called_once_with(
         port=8080,
-        origin="https://localhost:3000",
+        origin="http://localhost:3000",
         on_started=ANY,
     )
 
@@ -43,7 +43,7 @@ def test_main_parses_arguments_and_starts_proxy(monkeypatch):
             "--port",
             "8080",
             "--origin",
-            "https://localhost:3000",
+            "http://localhost:3000",
             "--clear-cache",
         ],
         ["caching-proxy"],

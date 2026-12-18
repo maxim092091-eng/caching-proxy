@@ -19,7 +19,7 @@ def create_parser() -> argparse.ArgumentParser:
 
     parser.add_argument(
         "--origin",
-        type=validate_https_origin,
+        type=validate_origin,
         help="Origin server URL to which requests will be forwarded.",
     )
 
@@ -32,11 +32,12 @@ def create_parser() -> argparse.ArgumentParser:
     return parser
 
 
-def validate_https_origin(value: str) -> str:
+def validate_origin(value: str) -> str:
+    """Validate that the origin URL uses HTTP(S) and has a hostname."""
     parsed = urlparse(value)
 
-    if parsed.scheme != "https":
-        raise ArgumentTypeError("Origin must use the https scheme.")
+    if parsed.scheme not in ("https", "http"):
+        raise ArgumentTypeError("Origin must use the https or http scheme.")
 
     if not parsed.hostname:
         raise ArgumentTypeError("Origin must contain a hostname.")
