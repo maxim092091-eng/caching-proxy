@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "caching-proxy"
+version = "1.0.0"
+description = "A caching proxy is a command-line tool that caches server responses to speed up future requests."
+requires-python = ">=3.10"
+dependencies = [
+    "Flask>=3.1",
+    "requests>=2.32",
+    "redis>=5.0",
+    ]
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Maxim"}]
+
+[project.scripts]
+caching-proxy = "caching_proxy.main:main"
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "fakeredis>=2.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[project.urls]
+Repository = "https://github.com/maxim092091-eng/caching-proxy"
