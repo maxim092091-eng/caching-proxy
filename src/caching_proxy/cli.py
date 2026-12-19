@@ -12,7 +12,8 @@ def create_parser() -> argparse.ArgumentParser:
 
     parser.add_argument(
         "--port",
-        type=valid_port,
+        type=validate_port,
+        metavar="PORT",
         help="Port on which the proxy server will run (1-65535).",
     )
 
@@ -31,11 +32,15 @@ def create_parser() -> argparse.ArgumentParser:
     return parser
 
 
-def valid_port(value):
-    port = int(value)
+def validate_port(value: str) -> int:
+    try:
+        port = int(value)
+
+    except ValueError:
+        raise ArgumentTypeError("Port must be an integer.")
 
     if not 1 <= port <= 65535:
-        raise argparse.ArgumentTypeError("port must be between 1 and 65535")
+        raise ArgumentTypeError("Port must be between 1 and 65535.")
 
     return port
 
